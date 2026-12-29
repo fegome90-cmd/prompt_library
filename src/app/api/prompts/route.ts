@@ -47,14 +47,8 @@ export async function GET(request: NextRequest) {
       if (isUuid) {
         where.categoryId = category;
       } else {
-        // Lookup category by name to get ID
-        const categoryRecord = await db.category.findFirst({
-          where: { name: category },
-          select: { id: true },
-        });
-        if (categoryRecord) {
-          where.categoryId = categoryRecord.id;
-        }
+        // Keep the filter even when no category has this name.
+        where.category = { is: { name: category } };
       }
     }
 
